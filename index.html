@@ -98,7 +98,88 @@
     .work .doc { padding: 7% 9%; display: grid; gap: 11px; }
     .work .doc b { height: 7px; border-radius: 4px; background: var(--rule); }
     .work .doc b.head { height: 13px; width: 55%; background: var(--quiet); opacity: .35; margin-bottom: 6px; }
-    .caption { margin-top: 14px; font-size: 14px; color: var(--quiet); }
+    .work.wide { left: 5%; right: 5%; }
+
+    /* Hero slideshow: one feature at a time on the same desktop. */
+    .show { margin: 0; }
+    .slide { position: absolute; inset: 22px 0 0; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s .5s; }
+    .slide.is-on { opacity: 1; visibility: visible; transition: opacity .5s ease; }
+    .slide .strip { top: 10%; }
+    .slide .work { top: 8%; }
+    .player { position: absolute; border-radius: 10px; overflow: hidden; background: #0f1626; color: #fff; }
+    .player.pip { right: 5%; bottom: 6%; width: 34%; aspect-ratio: 16 / 9; box-shadow: 0 16px 36px rgba(15, 22, 38, .4); }
+    .slide.is-on .player.pip { animation: float-in .7s cubic-bezier(.2, .8, .2, 1) both; }
+    @keyframes float-in { from { transform: translate(18%, 22%) scale(.7); opacity: 0; } }
+    .player.big { left: 7%; right: 7%; top: 7%; bottom: 7%; box-shadow: 0 18px 40px rgba(15, 22, 38, .3); }
+    .player .controls { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 3.5% 3%; background: linear-gradient(transparent, rgba(0, 0, 0, .55)); }
+    .player .track { position: relative; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .3); margin-bottom: 10px; }
+    .player .track span { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--signal); }
+    .player .track em { position: absolute; top: 0; bottom: 0; background: #00d400; }
+    .row { display: flex; align-items: center; gap: 10px; }
+    .fan { display: flex; gap: 6px; }
+    .fan i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, .16); }
+    .fan i.on { background: rgba(255, 255, 255, .34); }
+    .fan svg { width: 18px; height: 18px; fill: #fff; }
+    .slide.is-on .fan i { animation: fan-out .45s cubic-bezier(.05, 0, 0, 1) both; }
+    .slide.is-on .fan i:nth-child(2) { animation-delay: .25s; }
+    .slide.is-on .fan i:nth-child(3) { animation-delay: .32s; }
+    .slide.is-on .fan i:nth-child(4) { animation-delay: .39s; }
+    @keyframes fan-out { from { transform: translateX(-24px); opacity: 0; } }
+    .clock { font: 600 12px/1 "Hanken Grotesk", sans-serif; padding: 9px 12px; border-radius: 999px; background: rgba(0, 0, 0, .35); }
+    .badge { position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%); padding: 10px 16px; border-radius: 12px;
+      background: rgba(0, 0, 0, .5); font: 700 22px/1 "Sora", sans-serif; }
+    .slide.is-on .badge { animation: pop 1.6s .6s ease both; }
+    @keyframes pop { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.8); } 15%, 75% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; } }
+    .chip { position: absolute; right: 4%; bottom: 25%; padding: 9px 14px; border-radius: 999px; background: rgba(0, 0, 0, .6); font: 600 13px/1 "Hanken Grotesk", sans-serif; }
+    .chip b { display: inline-block; min-width: 1ch; color: #ffd27a; }
+    .pieces { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(5, 1fr); }
+    .pieces i { background: #0f1626; opacity: 0; }
+    .slide.is-on .pieces i { animation: piece 4.2s ease-in-out both; }
+    @keyframes piece { 0%, 62% { opacity: 0; } 76%, 86% { opacity: 1; } 100% { opacity: 0; } }
+    .volume { position: absolute; left: 3%; top: 16%; bottom: 30%; width: 34px; border-radius: 17px; background: rgba(0, 0, 0, .5);
+      display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 8px 0; gap: 8px; }
+    .volume > span { width: 4px; border-radius: 2px; background: #fff; }
+    .volume svg { width: 16px; height: 16px; flex: none; }
+    .slide.is-on .volume > span { animation: level 2.4s ease-in-out infinite alternate; }
+    @keyframes level { from { height: 30%; } to { height: 70%; } }
+    .wheel { position: absolute; right: 3%; top: 26%; width: 22%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(0, 0, 0, .45); border: 3px dashed rgba(255, 255, 255, .55); }
+    .wheel b { font: 700 18px/1 "Sora", sans-serif; }
+    .slide.is-on .wheel { animation: turn 3s ease-in-out infinite alternate; }
+    .slide.is-on .wheel b { animation: turn 3s ease-in-out infinite alternate reverse; }
+    @keyframes turn { from { transform: rotate(-25deg); } to { transform: rotate(25deg); } }
+    .ripple { position: absolute; left: 50%; top: 34%; width: 20%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(255, 255, 255, .22); font: 700 15px/1 "Sora", sans-serif; }
+    .slide.is-on .ripple { animation: ripple 2s ease-out infinite; }
+    @keyframes ripple { 0% { transform: scale(.5); opacity: 0; } 20% { opacity: 1; } 70% { transform: scale(1); opacity: 1; } 100% { opacity: 0; } }
+    .work.tab { left: 5%; right: 46%; top: 16%; bottom: auto; aspect-ratio: 4 / 3; }
+    .handed { position: absolute; inset: 26px 0 0; display: grid; place-content: center; justify-items: center; gap: 10px; background: #0f1626; color: rgba(255, 255, 255, .7);
+      font: 500 12px/1.2 "Hanken Grotesk", sans-serif; }
+    .handed b { padding: 8px 12px; border-radius: 999px; background: #fff; color: #0f1626; font-weight: 600; }
+    .beam { position: absolute; left: 55.5%; top: 40%; width: 7%; color: var(--ink); opacity: .7; }
+    .slide.is-on .beam { animation: beam 1.6s ease-in-out infinite alternate; }
+    @keyframes beam { from { opacity: .3; transform: translateX(-6px); } to { opacity: .9; transform: translateX(6px); } }
+    .tv { position: absolute; right: 4%; top: 18%; width: 32%; }
+    .tv .player { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; border: 5px solid #1d2433; }
+    .tv .stand { display: block; width: 30%; height: 10px; margin: 0 auto; background: #1d2433; border-radius: 0 0 6px 6px; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tabs button { position: relative; overflow: hidden; border: 1px solid var(--rule); background: var(--sheet); color: var(--quiet);
+      font: 500 14px/1 "Hanken Grotesk", sans-serif; padding: 9px 13px; border-radius: 999px; cursor: pointer; }
+    .tabs button:hover { color: var(--ink); }
+    .tabs button[aria-current="true"] { color: var(--blue-ink); background: var(--blue); border-color: var(--blue); }
+    /* The chosen tab fills as its slide plays; the fill finishing moves the show on. */
+    .tabs button[aria-current="true"]::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+      background: color-mix(in srgb, var(--blue-ink) 55%, transparent); transform-origin: left; animation: fill 6s linear both; }
+    .show.is-paused .tabs button::after { animation-play-state: paused; }
+    @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .tabs .pause { margin-left: auto; padding: 0; width: 34px; height: 34px; display: grid; place-items: center; }
+    .tabs .pause svg { width: 16px; height: 16px; }
+    .tabs .pause .i-play, .tabs .pause[aria-pressed="true"] .i-pause { display: none; }
+    .tabs .pause[aria-pressed="true"] .i-play { display: inline; }
+    .caption { margin-top: 12px; font-size: 15px; color: var(--quiet); min-height: 3em; }
+    .caption span { display: none; }
+    .caption span.is-on { display: block; }
 
     /* Sections */
     section { padding: 88px 0; border-top: 1px solid var(--rule); }
@@ -135,11 +216,26 @@
     .features strong { display: block; font-weight: 600; }
     .features span { color: var(--quiet); font-size: 16px; }
 
-    .steps { list-style: none; counter-reset: step; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-    .steps li { counter-increment: step; background: var(--sheet); border: 1px solid var(--rule); border-radius: 14px; padding: 22px; }
-    .steps li::before { content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-      border: 1.5px solid var(--blue); color: var(--blue); font: 700 15px/1 "Sora", sans-serif; margin-bottom: 16px; }
-    .steps p { color: var(--quiet); font-size: 15px; margin-top: 8px; }
+    .groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--rule); }
+    .groups h3 { font-weight: 700; font-size: 19px; }
+    .plain { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 16px; }
+    .plain strong { display: block; font-weight: 600; font-size: 16px; }
+    .plain span { display: block; color: var(--quiet); font-size: 15px; line-height: 1.5; }
+
+    .routes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; margin-top: 36px; }
+    .route { background: var(--sheet); border: 1px solid var(--rule); border-radius: 18px; padding: 30px; display: flex; flex-direction: column; scroll-margin-top: 24px; }
+    .route header { padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
+    .route h3 { font-weight: 700; font-size: 24px; display: flex; align-items: center; gap: 10px; }
+    .route h3 span { font: 500 13px/1 "Hanken Grotesk", sans-serif; color: var(--quiet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 9px; }
+    .route header p { margin: 10px 0 20px; color: var(--quiet); font-size: 16px; }
+    .button.quiet { background: transparent; color: var(--blue); box-shadow: inset 0 0 0 1.5px var(--blue); }
+    .flow { list-style: none; counter-reset: step; margin: 24px 0 0; padding: 0; display: grid; gap: 20px; }
+    .flow li { counter-increment: step; display: grid; grid-template-columns: 30px 1fr; column-gap: 14px; }
+    .flow li::before { content: counter(step); grid-row: span 2; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+      border: 1.5px solid var(--blue); color: var(--blue); font: 700 14px/1 "Sora", sans-serif; }
+    .flow strong { font-weight: 600; line-height: 30px; }
+    .flow span { color: var(--quiet); font-size: 15px; line-height: 1.55; }
+    .note { margin-top: auto; padding-top: 22px; font-size: 14px; color: var(--quiet); }
     kbd { font: inherit; font-weight: 600; color: var(--ink); }
     .requirements { margin-top: 26px; font-size: 15px; color: var(--quiet); }
 
@@ -151,11 +247,12 @@
     @media (max-width: 860px) {
       .hero, .split, .privacy { grid-template-columns: 1fr; gap: 40px; }
       .hero { padding-top: 16px; }
-      .steps { grid-template-columns: 1fr 1fr; }
+      .groups { grid-template-columns: 1fr 1fr; }
+      .routes { grid-template-columns: 1fr; }
       .top nav { display: none; }
       section { padding: 64px 0; }
     }
-    @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .groups { grid-template-columns: 1fr; } .route { padding: 22px; } }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       html { scroll-behavior: auto; }
@@ -167,8 +264,8 @@
     <header class="top">
       <a class="brand" href="#"><picture><source srcset="wordmark-dark.png" media="(prefers-color-scheme: dark)"><img src="wordmark-light.png" height="30" alt="MYOPIC"></picture></a>
       <nav aria-label="Sections">
-        <a href="#player">In the player</a>
-        <a href="#download">Mac app</a>
+        <a href="#player">Features</a>
+        <a href="#install">Install</a>
         <a href="#privacy">Privacy</a>
       </nav>
     </header>
@@ -176,21 +273,36 @@
     <main>
       <div class="hero">
         <div>
-          <h1>Keep YouTube playing beside your work.</h1>
+          <h1>YouTube in Chrome, with the controls it left out.</h1>
           <p>MYOPIC adds the YouTube controls you reach for most to Chrome, and pops the video out into picture in picture when you leave the tab. With its Mac app, the video keeps playing in Stage Manager’s strip or goes to your Apple TV.</p>
           <div class="actions">
-            <a class="button" href="https://github.com/saadsher/myopic/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Mac</a>
+            <a class="button" href="#install">Install MYOPIC</a>
             <span class="aside">Chrome Web Store listing coming soon</span>
           </div>
         </div>
-        <figure style="margin:0">
-          <div class="screen" role="img" aria-label="A Mac desktop with Stage Manager: a document window in front and, in the strip on the left, a YouTube video still playing.">
+        <figure class="show" aria-roledescription="carousel" aria-label="What MYOPIC does">
+          <div class="screen">
             <div class="menubar"><i></i><i style="width:26px"></i><i style="width:30px"></i><i style="width:22px"></i></div>
+
+            <!-- Picture in picture: the video floats over another app. -->
+            <div class="slide is-on" id="slide-pip" role="img" aria-label="A document window fills the screen and the YouTube video floats in a small picture in picture window in its corner.">
+              <div class="work wide">
+                <header><i></i><i></i><i></i></header>
+                <div class="doc"><b class="head"></b><b></b><b style="width:92%"></b><b style="width:84%"></b><b></b><b style="width:60%"></b><b style="width:76%"></b></div>
+              </div>
+              <div class="player pip">
+                <div class="scene"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene"/></svg></div>
+                <div class="progress"></div>
+              </div>
+            </div>
+
+            <!-- Picture in stage: the video stays live in Stage Manager's strip. -->
+            <div class="slide" id="slide-pis" role="img" aria-label="A Mac desktop with Stage Manager: a document window in front and, in the strip on the left, a YouTube video still playing.">
             <div class="strip">
               <div class="tile"><div class="shot"><div class="lines"><b></b><b style="width:70%"></b><b></b></div></div><span class="app"></span></div>
               <div class="tile video">
                 <div class="shot">
-                  <div class="scene"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#3d5ba8"/><circle class="sun" cx="112" cy="30" r="13" fill="#ffd27a"/><path d="M0 72 Q40 48 80 66 T160 58 V100 H0Z" fill="#2f8f6a"/><path d="M0 84 Q50 66 100 80 T160 76 V100 H0Z" fill="#23704f"/></svg></div>
+                  <div class="scene"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene"/></svg></div>
                   <div class="progress"></div>
                 </div>
                 <span class="app"></span>
@@ -201,8 +313,84 @@
               <header><i></i><i></i><i></i></header>
               <div class="doc"><b class="head"></b><b></b><b style="width:92%"></b><b style="width:84%"></b><b></b><b style="width:60%"></b></div>
             </div>
+            </div>
+
+            <!-- Speed and next fan out from play. -->
+            <div class="slide" id="slide-speed" role="img" aria-label="A YouTube player with slower, faster and next video fanned out beside the play button, playing at 1.5 times speed.">
+              <div class="player big">
+                <div class="scene"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene"/></svg></div>
+                <span class="badge">1.5×</span>
+                <div class="controls">
+                  <div class="track"><span style="width:38%"></span></div>
+                  <div class="row">
+                    <span class="fan">
+                      <i><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></i>
+                      <i><svg viewBox="0 0 36 36"><path d="M29.75 10.5v15L17.75 18ZM16.25 10.5v15L4.25 18Z"/></svg></i>
+                      <i class="on"><svg viewBox="0 0 36 36"><path d="M6.25 10.5v15L18.25 18ZM19.75 10.5v15L31.75 18Z"/></svg></i>
+                      <i><svg viewBox="0 0 24 24"><path d="M20 20a1 1 0 0 0 1-1V5a1 1 0 0 0-2 0v14a1 1 0 0 0 1 1ZM5.04 19.77 18 12 5.04 4.22A1.36 1.36 0 0 0 3 5.38v13.23a1.36 1.36 0 0 0 2.04 1.16Z"/></svg></i>
+                    </span>
+                    <span class="clock">2:14 / 9:56</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sponsor skipping: a countdown, then the video breaks into pieces past the segment. -->
+            <div class="slide" id="slide-sponsor" role="img" aria-label="A YouTube player with a sponsor segment marked on its progress bar, a countdown to skip it, and the picture fading out in pieces.">
+              <div class="player big">
+                <div class="scene"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene"/></svg></div>
+                <div class="pieces" aria-hidden="true"></div>
+                <span class="chip">Skipping sponsor in <b class="count">3</b></span>
+                <div class="controls">
+                  <div class="track"><span style="width:41%"></span><em style="left:42%;width:17%"></em></div>
+                  <div class="row"><span class="fan"><i><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></i></span><span class="clock">4:02 / 9:56</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AirPlay: the Mac app plays it from the same second, on your Apple TV. -->
+            <div class="slide" id="slide-airplay" role="img" aria-label="The Chrome tab offers Play here instead while the MYOPIC player sends the same video to a TV by AirPlay.">
+              <div class="work tab">
+                <header><i></i><i></i><i></i></header>
+                <div class="handed"><span>Playing in MYOPIC</span><b>Play here instead</b></div>
+              </div>
+              <svg class="beam" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 17V5a2 2 0 0 0-2-2H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2.93l1.72-2H3V5h18v12h-4.65l1.71 2H21a2 2 0 0 0 2-2ZM17.29 21.17 12 15l-5.3 6.17a.5.5 0 0 0 .38.83h9.83a.5.5 0 0 0 .38-.83Z"/></svg>
+              <div class="tv">
+                <div class="player"><div class="scene"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene"/></svg></div><div class="progress"></div></div>
+                <span class="stand"></span>
+              </div>
+            </div>
+
+            <!-- Gestures: double-click the sides, scroll the edges. -->
+            <div class="slide" id="slide-gestures" role="img" aria-label="A YouTube player showing the volume slider on its left edge, the speed wheel on its right edge and a 10 second skip from a double-click.">
+              <div class="player big">
+                <div class="scene"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene"/></svg></div>
+                <span class="volume"><span style="height:64%"></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.47 4.47 0 0 0 2.5-4z"/></svg></span>
+                <span class="ripple">+10 s</span>
+                <span class="wheel"><b>1.25×</b></span>
+                <div class="controls"><div class="track"><span style="width:62%"></span></div></div>
+              </div>
+            </div>
           </div>
-          <figcaption class="caption">Picture in stage: your video stays live in Stage Manager’s strip. Click it to jump back to the tab.</figcaption>
+
+          <div class="tabs" role="group" aria-label="Choose a feature">
+            <button type="button" aria-controls="slide-pip">Picture in picture</button>
+            <button type="button" aria-controls="slide-pis">Picture in stage</button>
+            <button type="button" aria-controls="slide-speed">Speed and next</button>
+            <button type="button" aria-controls="slide-sponsor">Sponsor skipping</button>
+            <button type="button" aria-controls="slide-airplay">AirPlay</button>
+            <button type="button" aria-controls="slide-gestures">Gestures</button>
+            <button type="button" class="pause" aria-label="Pause the slideshow" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/></svg></button>
+          </div>
+          <figcaption class="caption" aria-live="polite">
+            <span class="is-on" data-for="slide-pip">Leave the tab and the video floats over your other apps, on from the start.</span>
+            <span data-for="slide-pis">With the Mac app, the video stays live in Stage Manager’s strip. Click it to jump back to the tab.</span>
+            <span data-for="slide-speed">Hover play and slower, faster and next video fan out beside it.</span>
+            <span data-for="slide-sponsor">A short countdown, then MYOPIC skips the sponsor with one of nine effects.</span>
+            <span data-for="slide-airplay">Send the video to the Mac app and on to your Apple TV, from the same second.</span>
+            <span data-for="slide-gestures">Double-click a side to skip 10 seconds. Scroll the left edge for volume, the right for speed.</span>
+          </figcaption>
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="scene"><rect width="160" height="100" fill="#3d5ba8"/><circle class="sun" cx="112" cy="30" r="13" fill="#ffd27a"/><path d="M0 72 Q40 48 80 66 T160 58 V100 H0Z" fill="#2f8f6a"/><path d="M0 84 Q50 66 100 80 T160 76 V100 H0Z" fill="#23704f"/></g></defs></svg>
         </figure>
       </div>
 
@@ -214,11 +402,8 @@
             <ul class="features">
               <li><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M6.25 10.5v15L18.25 18ZM19.75 10.5v15L31.75 18Z"/></svg><div><strong>Speed and next beside play</strong><span>Slower, faster and next video fan out from the play button.</span></div></li>
               <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 11h-8v6h8v-6zm4 8V4.98C23 3.88 22.1 3 21 3H3c-1.1 0-2 .88-2 1.98V19c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2zm-2 .02H3V4.97h18v14.05z"/></svg><div><strong>Picture in picture, on from the start</strong><span>Leave the tab and the video floats over your other apps. With the Mac app, it can sit in Stage Manager’s strip instead.</span></div></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 7v10M22 7v10" stroke-width="4" stroke-linecap="round" opacity=".55"/></svg><div><strong>Double-click the sides to skip</strong><span>Back or ahead 10 seconds, like on your phone.</span></div></li>
               <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2.864v6.277a.5.5 0 00.748.434L9 6.002 2.748 2.43A.5.5 0 002 2.864ZM21 5h-9a1 1 0 100 2h9a1 1 0 100-2Zm0 6H9a1 1 0 000 2h12a1 1 0 000-2Zm0 6H9a1 1 0 000 2h12a1 1 0 000-2Z"/></svg><div><strong>Add to queue from any thumbnail</strong><span>Point at a video and queue it without opening its menu.</span></div></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v14M20 5v14"/><path d="M8 12h8M13 8.5 16.5 12 13 15.5"/></svg><div><strong>Skip sponsors your way</strong><span>A short countdown, then a fade, wipe or blur past the segment YouTube marks. Switch on SponsorBlock for community-marked sections too.</span></div></li>
-              <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 17V5a2 2 0 0 0-2-2H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2.93l1.72-2H3V5h18v12h-4.65l1.71 2H21a2 2 0 0 0 2-2ZM17.29 21.17 12 15l-5.3 6.17a.5.5 0 0 0 .38.83h9.83a.5.5 0 0 0 .38-.83Z"/></svg><div><strong>AirPlay to your Apple TV</strong><span>Send the video to the MYOPIC app from the same second. Close it there and Chrome picks up where it left off.</span></div></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><rect x="12.5" y="12.5" width="6" height="4" rx="1" fill="currentColor" stroke="none"/><path d="M6 8l4.5 3.5M10.5 8.2v3.3H7.2"/></svg><div><strong>Volume and miniplayer in the corner</strong><span>Scroll for volume, and shrink the video to a corner with one click.</span></div></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><rect x="12.5" y="12.5" width="6" height="4" rx="1" fill="currentColor" stroke="none"/><path d="M6 8l4.5 3.5M10.5 8.2v3.3H7.2"/></svg><div><strong>Miniplayer in one click</strong><span>Point at YouTube’s miniplayer button and picture in stage and picture in picture fan out beside it.</span></div></li>
             </ul>
           </div>
           <div class="stage-demo">
@@ -235,19 +420,81 @@
             <p class="hint">Hover the play button to see the rest.</p>
           </div>
         </div>
+
+        <div class="groups">
+          <div>
+            <h3>Gestures</h3>
+            <ul class="plain">
+              <li><strong>Double-click the sides</strong><span>Back or ahead 10 seconds, like on your phone.</span></li>
+              <li><strong>Volume on the left edge</strong><span>Hover the volume button or scroll the player’s left edge.</span></li>
+              <li><strong>Speed wheel on the right edge</strong><span>Scroll the right edge to dial the speed up or down.</span></li>
+              <li><strong>Middle-click to play or pause</strong><span>Off at first; switch it on in the menu.</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Sponsor skipping</h3>
+            <ul class="plain">
+              <li><strong>Skips what YouTube marks</strong><span>Uses YouTube’s Jump ahead, then sponsor chapters, with a short countdown first.</span></li>
+              <li><strong>Nine skip effects</strong><span>Fade pieces, wipe, ripple, pixelate, rewind tape, blur, shrink, fast-forward streaks or muffled sound.</span></li>
+              <li><strong>Fade the sound</strong><span>Out before the skip and back in after it.</span></li>
+              <li><strong>SponsorBlock, if you want it</strong><span>Skips every section the community has marked. Off until you switch it on.</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>With the Mac app</h3>
+            <ul class="plain">
+              <li><strong>Picture in stage</strong><span>The video stays live in Stage Manager’s strip while you work. Click it to jump back to the tab.</span></li>
+              <li><strong>AirPlay to your Apple TV</strong><span>The MYOPIC player picks up from the same second and sends it to your TV.</span></li>
+              <li><strong>Back to Chrome where you left off</strong><span>Close the player and Chrome returns to the tab, paused at the player’s time. Or press Play here instead.</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>The menu</h3>
+            <ul class="plain">
+              <li><strong>A switch for every tool</strong><span>Turn each button and gesture on or off.</span></li>
+              <li><strong>Light, dark or automatic</strong><span>Follows your Mac, or pick one.</span></li>
+              <li><strong>A quick tour</strong><span>Shows each feature on first install, and any time from the menu.</span></li>
+              <li><strong>Report a problem</strong><span>Fills in the details for you, and you see everything before it’s sent.</span></li>
+            </ul>
+          </div>
+        </div>
       </section>
 
-      <section id="download" aria-labelledby="download-title">
-        <h2 id="download-title">Install the Mac app.</h2>
-        <p class="lede">Picture in stage and AirPlay need the small MYOPIC app, which keeps running in the background. Everything else, picture in picture included, works in Chrome on its own.</p>
-        <ol class="steps">
-          <li><h3>Download</h3><p><a href="https://github.com/saadsher/myopic/releases/latest">Get the Mac app’s zip</a> from the latest release and open it.</p></li>
-          <li><h3>Move to Applications</h3><p>Drag MYOPIC into your Applications folder.</p></li>
-          <li><h3>Open it once</h3><p>Control-click MYOPIC and choose <kbd>Open</kbd>. If macOS blocks it, go to <kbd>System Settings › Privacy &amp; Security</kbd> and click <kbd>Open Anyway</kbd>.</p></li>
-          <li><h3>Turn on PIS</h3><p>Open the MYOPIC menu in Chrome on a YouTube tab and choose <kbd>PIS</kbd>.</p></li>
-        </ol>
-        <p class="requirements">Requires macOS 14 or later and Google Chrome. For AirPlay, sign in to YouTube once in the MYOPIC player window. Turn on Stage Manager in <kbd>Control Centre › Stage Manager</kbd>; without it, use PiP, which floats over every app. The app isn’t notarized by Apple yet, which is why step 3 asks you to confirm.</p>
-        <p class="requirements">The Chrome extension isn’t on the Chrome Web Store yet. Until it is, download <a href="https://github.com/saadsher/myopic/releases/latest">the extension’s zip</a> from the same release, unzip it, open <kbd>chrome://extensions</kbd>, turn on <kbd>Developer mode</kbd> and choose <kbd>Load unpacked</kbd>.</p>
+      <section id="install" aria-labelledby="install-title">
+        <h2 id="install-title">How to install.</h2>
+        <p class="lede">Start with the Chrome extension: it does everything except Picture in stage and AirPlay. Add the Mac app if you want those too. Both are free.</p>
+        <div class="routes">
+          <article class="route" aria-labelledby="track-chrome">
+            <header>
+              <h3 id="track-chrome">Chrome extension</h3>
+              <p>Player buttons, picture in picture, gestures and sponsor skipping.</p>
+              <a class="button" href="https://github.com/saadsher/myopic/releases/latest/download/myopic-Extension.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download the extension</a>
+            </header>
+            <ol class="flow">
+              <li><strong>Unzip it</strong><span>Double-click <kbd>myopic-Extension.zip</kbd>. Keep the folder it makes somewhere it can stay, like Documents: Chrome loads MYOPIC from it.</span></li>
+              <li><strong>Turn on Developer mode</strong><span>Type <kbd>chrome://extensions</kbd> in Chrome’s address bar, then switch on <kbd>Developer mode</kbd> in the top right.</span></li>
+              <li><strong>Load the folder</strong><span>Click <kbd>Load unpacked</kbd> and choose the <kbd>myopic-Extension</kbd> folder.</span></li>
+              <li><strong>Allow it on YouTube</strong><span>Pin MYOPIC from the puzzle-piece menu, open a YouTube video, click MYOPIC and turn on <kbd>Allow on YouTube</kbd>.</span></li>
+            </ol>
+            <p class="note">Once MYOPIC is on the Chrome Web Store, this becomes a single click.</p>
+          </article>
+
+          <article class="route" id="download" aria-labelledby="track-mac">
+            <header>
+              <h3 id="track-mac">Mac app <span>optional</span></h3>
+              <p>Picture in stage and AirPlay. Needs macOS 14 or later.</p>
+              <a class="button quiet" href="https://github.com/saadsher/myopic/releases/latest/download/myopic.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Mac</a>
+            </header>
+            <ol class="flow">
+              <li><strong>Drag to Applications</strong><span>Open <kbd>myopic.dmg</kbd> and drag MYOPIC onto the Applications folder beside it.</span></li>
+              <li><strong>Open it</strong><span>Open MYOPIC from Applications. macOS says it can’t check the app, because it isn’t notarized by Apple yet. Click <kbd>Done</kbd>.</span></li>
+              <li><strong>Allow it once</strong><span>In <kbd>System Settings › Privacy &amp; Security</kbd>, scroll down, click <kbd>Open Anyway</kbd> and confirm. MYOPIC then waits in the background and connects to Chrome on its own.</span></li>
+              <li><strong>Choose PIS</strong><span>On a YouTube tab, open the MYOPIC menu and choose <kbd>PIS</kbd>. Turn on Stage Manager in <kbd>Control Centre</kbd> so the video has somewhere to go.</span></li>
+            </ol>
+            <p class="note">For AirPlay, sign in to YouTube once in the MYOPIC player window.</p>
+          </article>
+        </div>
+        <p class="requirements"><strong>Updating.</strong> Download the new version the same way. For the extension, replace the old folder’s contents and click the reload arrow on MYOPIC in <kbd>chrome://extensions</kbd>. For the Mac app, quit MYOPIC and drag the new one onto Applications, replacing the old one.</p>
       </section>
 
       <section id="privacy" aria-labelledby="privacy-title">
@@ -268,5 +515,55 @@
       <a href="https://github.com/saadsher/myopic">GitHub</a>
     </footer>
   </div>
+  <script>
+    (() => {
+      const show = document.querySelector(".show");
+      const tabs = [...show.querySelectorAll(".tabs button[aria-controls]")];
+      const pause = show.querySelector(".pause");
+      const count = show.querySelector(".count");
+      const pieces = show.querySelector(".pieces");
+      for (let n = 0; n < 40; n++) {
+        const piece = document.createElement("i");
+        piece.style.animationDelay = (Math.random() * .9).toFixed(2) + "s";
+        pieces.append(piece);
+      }
+      let current = 0, held = false, stopped = false, ticker;
+
+      function go(index) {
+        current = (index + tabs.length) % tabs.length;
+        tabs.forEach((tab, n) => {
+          const on = n === current;
+          if (on) tab.setAttribute("aria-current", "true"); else tab.removeAttribute("aria-current");
+          const slide = document.getElementById(tab.getAttribute("aria-controls"));
+          slide.classList.toggle("is-on", on);
+          slide.setAttribute("aria-hidden", on ? "false" : "true");
+          show.querySelector(`.caption [data-for="${slide.id}"]`).classList.toggle("is-on", on);
+        });
+        clearInterval(ticker);
+        if (tabs[current].getAttribute("aria-controls") === "slide-sponsor") {
+          let left = 3; count.textContent = left;
+          ticker = setInterval(() => { left = Math.max(1, left - 1); count.textContent = left; }, 1000);
+        }
+      }
+      function sync() { show.classList.toggle("is-paused", held || stopped); }
+
+      tabs.forEach((tab, n) => tab.addEventListener("click", () => go(n)));
+      show.addEventListener("animationend", (event) => {
+        if (event.animationName === "fill" && !held && !stopped) go(current + 1);
+      });
+      show.addEventListener("pointerenter", () => { held = true; sync(); });
+      show.addEventListener("pointerleave", () => { held = false; sync(); });
+      show.addEventListener("focusin", () => { held = true; sync(); });
+      show.addEventListener("focusout", (event) => { if (!show.contains(event.relatedTarget)) { held = false; sync(); } });
+      pause.addEventListener("click", () => {
+        stopped = !stopped;
+        pause.setAttribute("aria-pressed", String(stopped));
+        pause.setAttribute("aria-label", stopped ? "Play the slideshow" : "Pause the slideshow");
+        sync();
+      });
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) pause.hidden = true;
+      go(0);
+    })();
+  </script>
 </body>
 </html>
